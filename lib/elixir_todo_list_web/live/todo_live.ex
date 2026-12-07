@@ -42,10 +42,30 @@ defmodule ElixirTodoListWeb.TodoLive do
 
         <div class="mt-8">
           <ul id="task-list">
-            <li :for={task <- @tasks} class="flex justify-between items-center p-3 border-b">
-              <span class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
-                {task.title}
-              </span>
+            <li
+              :for={task <- @tasks}
+              id={"task-#{task.id}"}
+              class="flex justify-between items-center p-3 border-b"
+            >
+              <% task_form = Task.changeset(task, %{}) |> to_form(id: "task-#{task.id}") %>
+
+              <.form
+                for={task_form}
+                phx-change="toggle_complete"
+                phx-value-id={task.id}
+                class="flex-grow"
+              >
+                <div class="flex items-center space-x-4">
+                  <.input
+                    type="checkbox"
+                    field={task_form[:completed]}
+                    class="flex-shrink-0"
+                  />
+                  <label class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
+                    {task.title}
+                  </label>
+                </div>
+              </.form>
 
               <.button
                 type="button"
