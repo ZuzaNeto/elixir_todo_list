@@ -83,4 +83,20 @@ defmodule ElixirTodoListWeb.TodoLive do
 
     {:noreply, socket_atualizado}
   end
+
+  @impl true
+  def handle_event("delete", %{"id" => id}, socket) do
+    task = Repo.get(Task, id)
+
+    if task do
+      Repo.delete(task)
+    end
+
+    socket =
+      socket
+      |> assign(:tasks, Repo.all(Task))
+      |> put_flash(:info, "Tarefa removida com sucesso!")
+
+    {:noreply, socket}
+  end
 end
