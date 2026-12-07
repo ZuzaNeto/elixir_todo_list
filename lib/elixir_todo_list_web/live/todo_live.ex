@@ -57,22 +57,23 @@ defmodule ElixirTodoListWeb.TodoLive do
   end
 
   @impl true
-  def handle_event("save_task", %{"title" => title}, socket) do
-    if String.trim(title) != "" do
-      new_task = %{
-        id: System.unique_integer([:positive]),
-        title: title,
-        completed: false
-      }
+  def handle_event("save_task", %{"task" => task_params}, socket) do
+    changeset = Task.changeset(%Task{}, task_params)
 
-      socket =
-        socket
-        |> update(:tasks, fn tasks -> tasks ++ [new_task] end)
-        |> assign(:new_task_title, "")
+    socket_atualizado =
+      case Repo.insert(changeset) do
+        {:ok, _new_task} ->
+          novo_changeset_vazio = Task.changeset(%Task{}, %{})
 
-      {:noreply, socket}
-    else
-      {:noreply, socket}
-    end
+          socket
+          |> assign(:tasks, Repo.all(Task))
+          |> assign(:form, to_form(novo_changeset_vazio))
+          |> put_flash(:info, "Tarefa salva com sucesso!")
+
+        {:error, failed_changeset} ->
+          assign(socket, form: to_form(failed_changeset))
+      end
+
+    {:noreply, socket_atualizado}
   end
 end
