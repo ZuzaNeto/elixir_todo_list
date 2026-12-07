@@ -1,18 +1,14 @@
-# ElixirTodoList
+# Todo List — Elixir + Phoenix LiveView
 
-To start your Phoenix server:
+**Aluno:** José Nunes de Sousa Neto
+**Tutorial original:** [Como Criar um App "Todo List" com Elixir e LiveView do Zero](https://lambdageo-edu.github.io/lambdageo-tutorials/elixir/)
 
-* Run `mix setup` to install and setup dependencies
-* Start Phoenix endpoint with `mix phx.server` or inside IEx with `iex -S mix phx.server`
+## Descrição Breve
 
-Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
+Aplicação de lista de tarefas (Todo List) construída de forma incremental para explorar a arquitetura **full-stack funcional reativa** do ecossistema Elixir com [Phoenix LiveView](https://hexdocs.pm/phoenix_live_view):
 
-Ready to run in production? Please [check our deployment guides](https://phoenix.hexdocs.pm/deployment.html).
+- **Framework Web:** Phoenix 1.8 + LiveView 1.1 — o estado da aplicação vive no servidor na BEAM VM e a interface é atualizada em tempo real via WebSockets (HEEx diffs), sem necessidade de escrever JavaScript manual.
+- **Persistência de Dados:** [Ecto](https://hexdocs.pm/ecto) + SQLite3 (`ecto_sqlite3`), utilizando *schemas*, *migrations* versionadas e validação declarativa de dados com *changesets*.
+- **Estilização e UI:** Tailwind CSS v4 integrado com componentes e temas do **daisyUI**.
 
-## Learn more
-
-* Official website: https://www.phoenixframework.org/
-* Guides: https://phoenix.hexdocs.pm/overview.html
-* Docs: https://phoenix.hexdocs.pm
-* Forum: https://elixirforum.com/c/phoenix-forum
-* Source: https://github.com/phoenixframework/phoenix
+Funcionalidades completas de CRUD reativo: criar tarefas com validação de campos obrigatórios, listar tarefas persistidas, alternar o estado de conclusão (*toggle complete*) e excluir tarefas com feedback visual via mensagens *flash*.
