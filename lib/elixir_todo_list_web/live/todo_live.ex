@@ -24,35 +24,33 @@ defmodule ElixirTodoListWeb.TodoLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <div class="w-full max-w-lg mx-auto mt-12 p-6 bg-white rounded-lg shadow-md">
-      <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">
-        Minha Lista de Tarefas
-      </h1>
-      
-      <form phx-submit="save_task" phx-change="update_form" class="flex gap-2 mb-6">
-        <input
-          type="text"
-          name="title"
-          value={@new_task_title}
-          placeholder="O que precisa ser feito?"
-          class="flex-grow p-2 border rounded"
-          autofocus
-        />
-        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
-          Adicionar
-        </button>
-      </form>
-      
-      <div class="mt-8">
-        <ul id="task-list">
-          <li :for={task <- @tasks} class="flex justify-between items-center p-3 border-b">
-            <span class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
-              {task.title}
-            </span>
-          </li>
-        </ul>
+    <Layouts.app flash={@flash}>
+      <div class="w-full max-w-lg mx-auto mt-12 p-6 bg-white rounded-lg shadow-md">
+        <h1 class="text-3xl font-bold mb-6 text-center text-gray-800">
+          Minha Lista de Tarefas (com DB!)
+        </h1>
+
+        <.form for={@form} id="task-form" phx-submit="save_task">
+          <.input
+            field={@form[:title]}
+            type="text"
+            label="Nova Tarefa"
+            placeholder="O que precisa ser feito?"
+          />
+          <.button variant="primary" phx-disable-with="Salvando...">Adicionar Tarefa</.button>
+        </.form>
+
+        <div class="mt-8">
+          <ul id="task-list">
+            <li :for={task <- @tasks} class="flex justify-between items-center p-3 border-b">
+              <span class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
+                {task.title}
+              </span>
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
+    </Layouts.app>
     """
   end
 
