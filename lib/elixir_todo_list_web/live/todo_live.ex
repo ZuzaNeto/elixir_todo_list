@@ -7,15 +7,14 @@ defmodule ElixirTodoListWeb.TodoLive do
   # mount/3 é o "construtor" do LiveView — chamado quando a página é carregada
   @impl true
   def mount(_params, _session, socket) do
-    tasks = [
-      %{id: 1, title: "Comprar leite", completed: false},
-      %{id: 2, title: "Aprender LiveView", completed: true}
-    ]
+    tasks = Repo.all(Task)
+    changeset = Task.changeset(%Task{}, %{})
+    form = to_form(changeset)
 
     socket =
       assign(socket,
         tasks: tasks,
-        new_task_title: ""
+        form: form
       )
 
     {:ok, socket}
