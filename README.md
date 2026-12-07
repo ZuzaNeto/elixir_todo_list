@@ -46,3 +46,13 @@ mix phx.server
 (Dica: você também pode rodar `mix setup` para instalar dependências e compilar os assets de uma só vez).
 
 Após iniciar o servidor, abra o navegador e acesse: [http://localhost:4000](http://localhost:4000).
+
+## Estrutura Principal do Projeto
+
+| Arquivo / Diretório | Papel na Arquitetura |
+| :--- | :--- |
+| `lib/elixir_todo_list_web/live/todo_live.ex` | Módulo **LiveView** principal (gerencia o estado no `socket`, eventos `handle_event/3` e template HEEx em `render/1`) |
+| `lib/elixir_todo_list/task.ex` | **Schema Ecto** `Task` e função `changeset/2` para validação e cast de atributos |
+| `lib/elixir_todo_list/repo.ex` | Configuração do repositório `Ecto.Repo` conectado ao SQLite3 |
+| `priv/repo/migrations/` | **Migrations** responsáveis pela criação da tabela `tasks` no banco de dados |
+| `lib/elixir_todo_list_web/components/layouts/root.html.heex` | Layout base HTML com configuração de tema do **daisyUI** (`data-theme="light"`) |
