@@ -46,6 +46,15 @@ defmodule ElixirTodoListWeb.TodoLive do
               <span class={if task.completed, do: "line-through text-gray-500", else: "text-gray-900"}>
                 {task.title}
               </span>
+
+              <.button
+                type="button"
+                phx-click="delete"
+                phx-value-id={task.id}
+                class="!p-2 !bg-red-600 hover:!bg-red-700 text-white font-bold rounded-full"
+              >
+                &times;
+              </.button>
             </li>
           </ul>
         </div>
