@@ -119,4 +119,16 @@ defmodule ElixirTodoListWeb.TodoLive do
 
     {:noreply, socket}
   end
+
+  @impl true
+  def handle_event("toggle_complete", %{"id" => id, "task" => task_params}, socket) do
+    task = Repo.get!(Task, id)
+    completed_status = task_params["completed"] == "true"
+    changeset = Task.changeset(task, %{completed: completed_status})
+
+    Repo.update(changeset)
+
+    socket = assign(socket, tasks: Repo.all(Task))
+    {:noreply, socket}
+  end
 end
