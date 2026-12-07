@@ -1,8 +1,5 @@
 # Todo List — Elixir + Phoenix LiveView
 
-**Aluno:** José Nunes de Sousa Neto
-**Tutorial original:** [Como Criar um App "Todo List" com Elixir e LiveView do Zero](https://lambdageo-edu.github.io/lambdageo-tutorials/elixir/)
-
 ## Descrição Breve
 
 Aplicação de lista de tarefas (Todo List) construída de forma incremental para explorar a arquitetura **full-stack funcional reativa** do ecossistema Elixir com [Phoenix LiveView](https://hexdocs.pm/phoenix_live_view):
@@ -56,3 +53,28 @@ Após iniciar o servidor, abra o navegador e acesse: [http://localhost:4000](htt
 | `lib/elixir_todo_list/repo.ex` | Configuração do repositório `Ecto.Repo` conectado ao SQLite3 |
 | `priv/repo/migrations/` | **Migrations** responsáveis pela criação da tabela `tasks` no banco de dados |
 | `lib/elixir_todo_list_web/components/layouts/root.html.heex` | Layout base HTML com configuração de tema do **daisyUI** (`data-theme="light"`) |
+
+## 👥 Créditos
+
+**Alunos:**
+
+- **José Nunes de Sousa Neto** — Matrícula: **20250071231**
+- **Leônidas Ferreira da Silva Serra** — Matrícula: **20250013514**
+
+**Disciplina:** EECP0047 - TÓPICOS EM ENGENHARIA DA COMPUTAÇÃO II - INTRODUÇÃO A PROGRAMAÇÃO FUNCIONAL 
+
+**Professor:** Prof. Dr. Sergio Souza Costa  
+
+**Instituição:** UFMA — Universidade Federal do Maranhão  
+
+**Semestre:** 2026.2
+
+---
+
+<div align="center">
+
+**Este repositório possui fins acadêmicos.**
+
+</div>
+
+---
