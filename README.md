@@ -10,6 +10,14 @@ Aplicação de lista de tarefas (Todo List) construída de forma incremental par
 
 Funcionalidades completas de CRUD reativo: criar tarefas com validação de campos obrigatórios, listar tarefas persistidas, alternar o estado de conclusão (*toggle complete*) e excluir tarefas com feedback visual via mensagens *flash*.
 
+---
+
+## 🎥 Vídeo de Apresentação e Demonstração
+
+**▶️ [Assista à demonstração completa no YouTube](https://youtu.be/ZtqDaVPltIc?is=EJVbwY6Ockoa0i2P)**
+
+---
+
 ## Pré-requisitos
 
 Certifique-se de ter instalado em sua máquina:
